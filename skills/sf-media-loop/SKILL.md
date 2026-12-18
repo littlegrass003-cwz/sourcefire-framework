@@ -24,15 +24,15 @@ description: |
 
 必须读取：
 
-- `项目/sf-project/<project>/项目信息.md`
-- `项目/sf-project/<project>/复盘.md`
+- `项目/project/<project>/项目信息.md`
+- `项目/project/<project>/复盘.md`
 - 对应账号的人设信息、过往内容、产出目录
 - 如已存在，读取本条内容状态卡
 - 如涉及发布后回流，读取 `sf-media-review` 输出或用户提供的数据
 
 需要合规判断时再读：
 
-- `项目/sf-project/<project>/合规红线.md`
+- `项目/project/<project>/合规红线.md`
 - 对应项目口播规则
 
 ## 核心原则
@@ -89,7 +89,7 @@ YYYY-MM-DD-<project>-<account>-NNN
 优先保存到对应账号：
 
 ```text
-项目/sf-project/<project>/账号/<account>/产出/内容循环/
+项目/project/<project>/账号/<account>/产出/内容循环/
 ```
 
 如果该目录不存在，可以创建。
@@ -103,7 +103,7 @@ YYYY-MM-DD-<project>-<account>-NNN
 如果当前项目没有账号级 `产出/` 结构，保存到：
 
 ```text
-项目/sf-project/<project>/产出/内容循环/
+项目/project/<project>/产出/内容循环/
 ```
 
 ## 状态卡模板
@@ -284,11 +284,11 @@ YYYY-MM-DD-<project>-<account>-NNN
 
 状态卡本身写入：
 
-- `项目/sf-project/<project>/账号/<account>/产出/内容循环/`
+- `项目/project/<project>/账号/<account>/产出/内容循环/`
 
 复盘确认后的规律建议写入：
 
-- `项目/sf-project/<project>/复盘.md`
+- `项目/project/<project>/复盘.md`
 - 对应账号 `过往内容.md`
 - 如项目已有决策系统：
   - 事实 -> `决策/01_事实/`

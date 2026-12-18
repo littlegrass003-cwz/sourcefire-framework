@@ -1,14 +1,57 @@
 # 🔥 SourceFire Framework
 
+> 一套可跨 **Claude · ChatGPT · Codex · WorkBuddy** 使用的 AI 内容运营技能框架。
+> 从选题、文案、剪辑、封面、发布，到私域成交、复盘、知识沉淀——一条流水线，30+ 个即装即用的 `sf-` 技能。
+
 一套"**通用技能 + 项目资料 + 全局知识库**"的短视频/图文内容创作框架。
 
 **核心设计**：技能干净通用、资料按项目分开存放；技能干活时自动读取当前项目的人设/口播规则/合规红线/过往文案。**换业务只换项目文件夹，技能不动。**
+
+**它是什么 / 不是什么**
+- ✅ 一套 Markdown 技能包 + 一个可复用的内容方法论知识库 + 一套空项目模板。零依赖、纯文件、可读可改。
+- ❌ 不是一个要安装运行的程序，不含任何真实客户数据（真实项目在各自私有仓库，本框架只给干净的工具和模板）。
+
+---
+
+## 安装（30 秒）
+
+技能就是 `skills/<名字>/SKILL.md`，四个主流 Agent 工具都原生识别这个格式。按你的工具选一种：
+
+```bash
+# 克隆
+git clone https://github.com/littlegrass003-cwz/sourcefire-framework.git
+cd sourcefire-framework
+```
+
+| 工具 | 怎么装 |
+| --- | --- |
+| **Claude Code** | `cp -R skills/* ~/.claude/skills/` ，重启后 `/sf` 可用 |
+| **WorkBuddy** | `cp -R skills/* ~/.workbuddy/skills/`（或在 WorkBuddy「技能」里上传 zip 技能包），重启生效 |
+| **Codex** | `cp -R skills/* ~/.codex/skills/` |
+| **Grok** | `cp -R skills/* ~/.grok/skills/` |
+| **ChatGPT（网页/App）** | 不读本地技能目录。把整个文件夹给它，开场说一句：**“先读 AGENTS.md，再按它说的做”** |
+
+> 也可以不装进技能目录，直接把**整个文件夹**交给工具当工作目录 —— 它读 `AGENTS.md` 就能拿到全套规则和技能。
+> 消费版 ChatGPT / WorkBuddy 打开文件夹不会自动找入口文件，用那句开场白触发即可（详见下方「跨平台接入」）。
+
+## 试一下
+
+```text
+/sf 我开了家社区小面馆，想做短视频引流，不知道从哪开始
+```
+`/sf` 会把你分诊到 `sf-core-info`（先把你这家店建成档案）→ `sf-media-xuanti`（出带钩子的选题）→ `sf-media-wenan-*`（写能直接念的口播）…… 一路带到发布和复盘。
+
+单个技能也能直接点名用：
+
+```text
+/sf-media-wenan-richang 帮我写条揭秘型口播：外卖轻食到底有多少隐形热量
+```
 
 ---
 
 ## 快速上手
 
-1. **告诉我当前在哪个项目**（`项目/sf-project/` 下你建的项目名），或直接在该项目文件夹里对话。
+1. **告诉我当前在哪个项目**（`项目/project/` 下你建的项目名），或直接在该项目文件夹里对话。
 2. **调用技能**：`/sf-media-wenan-richang 帮我写条揭秘型选题：[贴想法]` 或先用 `/sf` 主入口分诊。
 3. 技能会自动读取**当前项目的人设+口播规则+合规红线**，参考**两级知识库**（全局理论 + 项目过往文案），对照红线自查后再创作。
 
@@ -96,7 +139,7 @@ sourcefire-framework/
 │   │   ├── 复盘.md           数据基线+什么有效
 │   │   ├── 知识库/           项目专属过往文案/爆款参考/素材库
 │   │   └── 账号/             每个账号的人设/过往文案/产出
-│   └── sf-project/            （私有·不进开源包，由 .gitignore 排除）
+│   └── project/            （私有·不进开源包，由 .gitignore 排除）
 │       └── <你的项目>/         每个真实项目一个文件夹，用 /sf-core-info 建档
 │
 └── 知识库/                 ← 全局弹药（理论+模版，所有项目共用）
@@ -116,7 +159,7 @@ sourcefire-framework/
 
 1. **技能通用、资料分项目**
    所有 `sf-` 技能零项目私货，`skills/*/SKILL.md` 可直接传公开框架 / 换项目用。
-   项目专属的说话方式、卖点、合规写进 `项目/sf-project/<项目>/口播规则.md`，技能运行时自动读取优先遵循。
+   项目专属的说话方式、卖点、合规写进 `项目/project/<项目>/口播规则.md`，技能运行时自动读取优先遵循。
 
 2. **选题底层是人性**
    概念卡 = 理论弹药；反常识 = 钩子引擎；真实独家素材 = 护城河。
@@ -185,9 +228,9 @@ sourcefire-framework/
 
 ## 新增项目
 
-1. 复制 `项目/_项目模板` 到 `项目/sf-project/<项目名>/`。
+1. 复制 `项目/_项目模板` 到 `项目/project/<项目名>/`。
 2. 用 `/sf-core-info` 填好 `项目信息.md` / `口播规则.md` / `合规红线.md`。
-3. 往 `项目/sf-project/<项目名>/知识库/` 丢过往文案和爆款参考。
+3. 往 `项目/project/<项目名>/知识库/` 丢过往文案和爆款参考。
 4. 技能无需改动。
 
 ---
@@ -198,3 +241,13 @@ sourcefire-framework/
 平台级入口（`CLAUDE.md`/`CHATGPT.md`/`WORKBUDDY.md` + `AGENTS.md` 里的 host 表）是跨平台契约——新增平台只加一个 3 行薄壳指回 `AGENTS.md`，绝不另写一套规则。
 
 详细权威顺序与公私边界见 `SOURCE_OF_TRUTH.md`；Agent 工作规则见 `AGENTS.md`；更详细的系统地图见 `项目结构总览.md`。
+
+---
+
+## 贡献 & 反馈
+
+欢迎 issue / PR。技能的长逻辑只改 `skills/<名字>/SKILL.md`，知识库概念卡保持中立通用（不绑任何具体项目，见 `AGENTS.md` 的「Knowledge Write Rule」）。
+
+## License
+
+Apache License 2.0 · © 2026 SourceFire. 见 [`LICENSE`](LICENSE)。

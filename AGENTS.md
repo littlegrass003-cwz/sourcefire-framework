@@ -21,13 +21,13 @@ The source of truth for skill logic is always `skills/*/SKILL.md`. Distribution 
 Before doing project work:
 
 1. Read `SOURCE_OF_TRUTH.md`.
-2. Identify the active project under `项目/sf-project/`, or start a new one with `/sf-core-info`.
+2. Identify the active project under `项目/project/`, or start a new one with `/sf-core-info`.
 3. Read the active project's `项目信息.md`, `合规红线.md`, `复盘.md`, account persona files, and relevant output indexes.
 4. Read the relevant `skills/*/SKILL.md` before applying an `sf-*` workflow.
 
 ## Project Roles
 
-- `项目/sf-project/<项目>/`: each real project (one folder per account/store/IP). **Private — gitignored, never shipped publicly.** Each holds its own 项目信息 / 口播规则 / 合规红线 / 复盘 and account files. Treat every real project as confidential; read that project's own `合规红线.md` for its specific compliance rules.
+- `项目/project/<项目>/`: each real project (one folder per account/store/IP). **Private — gitignored, never shipped publicly.** Each holds its own 项目信息 / 口播规则 / 合规红线 / 复盘 and account files. Treat every real project as confidential; read that project's own `合规红线.md` for its specific compliance rules.
 - `项目/_项目模板/`: the empty, reusable template (the only project-layer item that ships publicly). Copy it to start a new project.
 - `知识库/`: global, de-identified knowledge base — neutral concept cards + reference libraries, open-sourceable.
 - `skills/`: source of truth for all sf skills.
@@ -48,7 +48,7 @@ When creating public materials, replace real projects with fake demo names and f
 The global knowledge base (`知识库/concepts/`, `books/`, `reference/`) is **neutral, reusable ammunition — fully open-sourceable**. It must stay that way. Binding rules for any skill or action that writes into it:
 
 1. **Global cards describe the source material only** (a book's / article's idea, mechanism, counter-intuitive point). They must **never** contain a real project name, account name, client name, brand name, price, or any project-specific landing detail.
-2. **Direction is always global → project, never the reverse.** First distill a neutral global concept card. Then, if the user wants it applied to a specific business, generate a **project-specific** card and write it into `项目/sf-project/<项目>/知识库/` — never fold that landing content back into the global card.
+2. **Direction is always global → project, never the reverse.** First distill a neutral global concept card. Then, if the user wants it applied to a specific business, generate a **project-specific** card and write it into `项目/project/<项目>/知识库/` — never fold that landing content back into the global card.
 3. The two-step is user-led: after writing the neutral card, **ask** whether to land it onto a specific project; only on confirmation write the project version. (See `skills/sf-know-zhishi/SKILL.md`.)
 4. Global concept cards carry **no "可用于哪些项目" field**. Project fit lives in the project layer, not the global card.
 
@@ -91,7 +91,7 @@ Use the `sf` workflow as the route:
 The content loop is a closed loop, not a one-way pipeline. The following is binding and overrides any convenience shortcut:
 
 1. **Nothing counts as "published" until it has passed through `sf-media-review`.** `sf-media-fabu` producing a publish package is not the end state.
-2. **`sf-media-fabu` must write a pointer file** at `项目/sf-project/<project>/账号/<account>/产出/review_pending/<content-id>.md` (or project-level `产出/review_pending/` if the project has no account-level structure) every time it finalizes a publish. The pointer holds only: content ID, publish time, platform, and the path to the sf-media-loop status card. No data duplication.
+2. **`sf-media-fabu` must write a pointer file** at `项目/project/<project>/账号/<account>/产出/review_pending/<content-id>.md` (or project-level `产出/review_pending/` if the project has no account-level structure) every time it finalizes a publish. The pointer holds only: content ID, publish time, platform, and the path to the sf-media-loop status card. No data duplication.
 3. **`sf-media-review` must delete the matching pointer** when it finishes data backfill and writes conclusions to project memory. It also pushes the sf-media-loop status card to `已闭环`. Pointerless publishes cannot be reviewed — refuse and tell the user to re-run `sf-media-fabu`.
 4. **`sf-media-loop` must scan the active project/account `review_pending/` before issuing a new content ID or advancing the next piece.** If 3 or more pointers are stacked, block ID issuance and tell the user to clear the backlog via `sf-media-review` first. If 1–2 are stacked, warn but allow.
 

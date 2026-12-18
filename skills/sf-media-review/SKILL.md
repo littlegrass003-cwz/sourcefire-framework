@@ -16,8 +16,8 @@ description: |
 
 复盘前先读：
 
-- `项目/sf-project/<project>/项目信息.md`
-- `项目/sf-project/<project>/复盘.md`
+- `项目/project/<project>/项目信息.md`
+- `项目/project/<project>/复盘.md`
 - 对应账号的人设与过往内容
 - 被复盘的文案、选题或直播稿
 - `合规红线.md`
@@ -62,7 +62,7 @@ description: |
 
 必须更新：
 
-- `项目/sf-project/<project>/复盘.md`
+- `项目/project/<project>/复盘.md`
 
 表现好的内容，按项目结构回流：
 
@@ -76,7 +76,7 @@ description: |
 
 复盘完成（写回复盘.md 和必要的规律分发之后），**必须**完成以下两步，才能算这条内容闭环：
 
-1. **删除** `项目/sf-project/<project>/账号/<account>/产出/review_pending/<content-id>.md`（或项目级 `产出/review_pending/<content-id>.md`）。删不掉就当前流程视为未完成。
+1. **删除** `项目/project/<project>/账号/<account>/产出/review_pending/<content-id>.md`（或项目级 `产出/review_pending/<content-id>.md`）。删不掉就当前流程视为未完成。
 2. **把 sf-media-loop 状态卡状态推到 `已闭环`**，并在变更记录里加一行 `YYYY-MM-DD：sf-media-review 已清 review_pending 指针`。
 
 前置检查：

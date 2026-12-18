@@ -18,9 +18,9 @@ description: |
 
 必须读取：
 
-- `项目/sf-project/<project>/项目信息.md`
-- `项目/sf-project/<project>/合规红线.md`
-- `项目/sf-project/<project>/复盘.md`
+- `项目/project/<project>/项目信息.md`
+- `项目/project/<project>/合规红线.md`
+- `项目/project/<project>/复盘.md`
 - 对应账号的人设信息、口播规则、过往内容或过往文案
 - 本次要剪的逐字稿、选题、素材说明
 

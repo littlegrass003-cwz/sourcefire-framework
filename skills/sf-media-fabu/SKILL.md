@@ -31,9 +31,9 @@ description: |
 
 必须读取：
 
-- `项目/sf-project/<project>/项目信息.md`
-- `项目/sf-project/<project>/合规红线.md`
-- `项目/sf-project/<project>/复盘.md`
+- `项目/project/<project>/项目信息.md`
+- `项目/project/<project>/合规红线.md`
+- `项目/project/<project>/复盘.md`
 - 对应账号的人设信息、口播规则、过往内容或过往文案
 - 本次文案、剪辑方案、封面方案或成片说明
 
@@ -140,12 +140,12 @@ description: |
 
 发布前如果仍需修改，建议写入：
 
-- `项目/sf-project/<project>/账号/<account>/产出/草稿/`
+- `项目/project/<project>/账号/<account>/产出/草稿/`
 
 发布后必须归档：
 
-- `项目/sf-project/<project>/账号/<account>/产出/已发布/`
-- `项目/sf-project/<project>/复盘.md`
+- `项目/project/<project>/账号/<account>/产出/已发布/`
+- `项目/project/<project>/复盘.md`
 
 归档文件建议包含：
 
@@ -192,13 +192,13 @@ description: |
 发布动作完成（无论是辅助实际发布，还是生成了发布包并确认已由用户发布）后，**必须**创建以下指针文件：
 
 ```text
-项目/sf-project/<project>/账号/<account>/产出/review_pending/<content-id>.md
+项目/project/<project>/账号/<account>/产出/review_pending/<content-id>.md
 ```
 
 如果该项目没有账号级结构，退到：
 
 ```text
-项目/sf-project/<project>/产出/review_pending/<content-id>.md
+项目/project/<project>/产出/review_pending/<content-id>.md
 ```
 
 指针文件内容只写 4 行，不复制文案/剪辑/封面数据：
