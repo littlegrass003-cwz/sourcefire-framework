@@ -1,0 +1,4 @@
+interface:
+  display_name: "Sf Loop"
+  short_description: "管理内容ID、状态卡、流程卡点和复盘写回"
+  default_prompt: "给这条内容创建闭环状态卡"
