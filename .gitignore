@@ -23,6 +23,9 @@ tmp/
 .tmp_*
 outputs/
 
+# WorkBuddy 打包产物：由 tools/build-workbuddy-package.py 生成，用时重跑脚本即可
+dist/
+
 # ---- 散落的本地笔记（按需保留，默认不进包）----
 # 形如 2026-12-17.md 的日期速记文件
 20[0-9][0-9]-[0-1][0-9]-[0-3][0-9].md
